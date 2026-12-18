@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NOT.A.BOARD — Finance &amp; strategy for independent fashion brands</title>
+  <meta name="description" content="We help independent fashion brands understand the financial reality behind their creative ambitions, and decide better.">
+  <meta name="theme-color" content="#F5F2EE">
+  <meta name="robots" content="index, follow">
+  <!-- TODO before launch: <link rel="canonical" href="https://[DOMAIN]/"> and og:url / og:image (1200×630, from the shoot) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NOT.A.BOARD">
+  <meta property="og:title" content="NOT.A.BOARD — Better questions. Better decisions.">
+  <meta property="og:description" content="We help independent fashion brands understand the financial reality behind their creative ambitions, and decide better.">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "NOT.A.BOARD",
+    "description": "Finance and strategy partner for independent fashion brands.",
+    "address": { "@type": "PostalAddress", "addressLocality": "Antwerp", "addressCountry": "BE" },
+    "founder": [ { "@type": "Person", "name": "Franck" }, { "@type": "Person", "name": "Jelle" } ]
+  }
+  </script>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- Fonts: self-hosted, SIL OFL (see assets/fonts/licenses) -->
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/images/hero-mobile-600.webp" type="image/webp" media="(max-width: 767px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/images/hero-1344.webp" type="image/webp" media="(min-width: 768px)" fetchpriority="high">
+
+  <!-- One bundled stylesheet in production (built from the source files by build.sh) -->
+  <link rel="stylesheet" href="css/site.css">
+
+  <script>
+    (function (d) {
+      d.classList.replace('no-js', 'js');
+      // Motion only when allowed; set before first paint to avoid a flash of content.
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        d.classList.add('motion-ok');
+        setTimeout(function () { if (!document.querySelector('.is-visible')) d.classList.remove('motion-ok'); }, 3000);
+      }
+    })(document.documentElement);
+  </script>
+  <script src="js/site.js" defer></script><!-- bundled by build.sh -->
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-logo" viewBox="60 60 480 480"><path d="M90.00,300.00a210.00,210.00 0 1,0 420.00,0a210.00,210.00 0 1,0 -420.00,0ZM109.43,292.93a199.00,199.00 0 1,0 398.00,0a199.00,199.00 0 1,0 -398.00,0ZM146.51,279.43a178.00,178.00 0 1,0 356.00,0a178.00,178.00 0 1,0 -356.00,0ZM163.64,273.20a168.30,168.30 0 1,0 336.60,0a168.30,168.30 0 1,0 -336.60,0ZM203.03,258.86a146.00,146.00 0 1,0 292.00,0a146.00,146.00 0 1,0 -292.00,0ZM217.86,253.46a137.60,137.60 0 1,0 275.20,0a137.60,137.60 0 1,0 -275.20,0ZM259.54,238.29a114.00,114.00 0 1,0 228.00,0a114.00,114.00 0 1,0 -228.00,0ZM272.08,233.73a106.90,106.90 0 1,0 213.80,0a106.90,106.90 0 1,0 -213.80,0ZM316.05,217.72a82.00,82.00 0 1,0 164.00,0a82.00,82.00 0 1,0 -164.00,0ZM326.30,214.00a76.20,76.20 0 1,0 152.40,0a76.20,76.20 0 1,0 -152.40,0ZM372.57,197.15a50.00,50.00 0 1,0 100.00,0a50.00,50.00 0 1,0 -100.00,0ZM380.51,194.26a45.50,45.50 0 1,0 91.00,0a45.50,45.50 0 1,0 -91.00,0Z" fill="currentColor" fill-rule="evenodd"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- 01 · Navigation -->
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <a class="brand" href="#top" aria-label="NOT.A.BOARD, back to top">
+      <svg class="brand__mark" aria-hidden="true"><use href="#i-logo"/></svg>
+      <span class="brand__word">NOT.A.BOARD<sup>®</sup></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul class="site-nav__list">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#team">About</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#challenges">Insights</a></li><!-- TODO: /insights/ once the template is built -->
+      </ul>
+    </nav>
+    <a class="btn btn--primary site-header__cta" href="#book"><span class="dot" aria-hidden="true"></span>Book a call</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>
+      Menu <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile menu (full screen) -->
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden data-menu>
+  <div class="mobile-menu__top container">
+    <span class="brand brand--inverse" aria-hidden="true">
+      <svg class="brand__mark"><use href="#i-logo"/></svg><span class="brand__word">NOT.A.BOARD<sup>®</sup></span>
+    </span>
+    <button class="menu-toggle menu-toggle--inverse" type="button" data-menu-close>
+      Close <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-menu__nav container" aria-label="Main (mobile)">
+    <ol class="mobile-menu__list">
+      <li><a href="#services"><span>Services</span><span class="label">01</span></a></li>
+      <li><a href="#approach"><span>Approach</span><span class="label">02</span></a></li>
+      <li><a href="#team"><span>About</span><span class="label">03</span></a></li>
+      <li><a href="#pricing"><span>Pricing</span><span class="label">04</span></a></li>
+      <li><a href="#challenges"><span>Insights</span><span class="label">05</span></a></li>
+    </ol>
+  </nav>
+  <div class="mobile-menu__bottom container">
+    <a class="btn btn--accent btn--block" href="#book">Book a call</a>
+    <p class="label label--inverse">Instagram · LinkedIn</p><!-- TODO: links once URLs are known -->
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- 02 · Hero -->
+  <section class="section hero" id="top" aria-labelledby="hero-title">
+    <div class="container">
+      <h1 class="display hero__title" id="hero-title" data-reveal="lines">
+        <span class="line"><span class="line__inner">Better questions.</span></span>
+        <span class="line"><span class="line__inner">Better decisions.</span></span>
+      </h1>
+      <p class="hero__sub" data-reveal="up" data-delay="240">Finance &amp; strategy for independent fashion brands.</p>
+      <div class="grid hero__grid">
+        <figure class="hero__media">
+          <!-- PLACEHOLDER photo (supplied 18 Dec 2026), replace after the shoot -->
+          <div class="media media--hero" data-reveal="image">
+            <picture>
+              <source media="(max-width: 767px)" type="image/webp" srcset="assets/images/hero-mobile-600.webp">
+              <source media="(max-width: 767px)" srcset="assets/images/hero-mobile-600.jpg">
+              <source type="image/webp" srcset="assets/images/hero-1344.webp">
+              <img src="assets/images/hero-1344.jpg" alt="A hand resting on undyed linen spread across a stone worktable in soft daylight" width="1344" height="756" fetchpriority="high" decoding="async">
+            </picture>
+          </div>
+        </figure>
+        <div class="hero__aside">
+          <p class="lead">We help independent fashion brands understand the financial reality behind their creative ambitions, and decide better.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#book">Book a call</a>
+            <a class="btn btn--secondary" href="#approach">See how we work</a>
+          </div>
+          <p class="label label--muted">45 min · free · Antwerp or online</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · Introduction -->
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="container">
+      <div class="grid intro">
+        <h2 class="statement intro__statement" id="about-title" data-reveal="up">Fashion is creativity. Running a business takes insight too.</h2>
+        <p class="intro__text" data-reveal="up" data-delay="120">We combine financial expertise with an understanding of how a brand runs: collections, production, wholesale, stock. Numbers and strategy, and we sit at the table ourselves.</p>
+      </div>
+      <!-- People first: the two founders, right after the hero -->
+      <div class="people" data-reveal-group>
+        <p class="label people__label" data-reveal="up">At the table</p>
+        <a class="person-chip" href="#team" data-reveal="up">
+          <span class="media media--square person-chip__photo"><picture><source type="image/webp" srcset="assets/images/chip-franck-176.webp 1x, assets/images/chip-franck-352.webp 2x"><img src="assets/images/chip-franck-176.jpg" srcset="assets/images/chip-franck-352.jpg 2x" alt="" width="176" height="176" loading="lazy" decoding="async"></picture></span>
+          <span class="person-chip__text"><span class="person-chip__name">Franck</span><span class="person-chip__role">Accountant (ITAA) and process analyst</span></span>
+        </a>
+        <a class="person-chip" href="#team" data-reveal="up">
+          <span class="media media--square person-chip__photo"><picture><source type="image/webp" srcset="assets/images/chip-jelle-176.webp 1x, assets/images/chip-jelle-352.webp 2x"><img src="assets/images/chip-jelle-176.jpg" srcset="assets/images/chip-jelle-352.jpg 2x" alt="" width="176" height="176" loading="lazy" decoding="async"></picture></span>
+          <span class="person-chip__text"><span class="person-chip__name">Jelle</span><span class="person-chip__role">Finance expert and CFO</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · Target audience -->
+  <section class="section" id="audience" aria-labelledby="audience-title">
+    <div class="container">
+      <div class="grid audience">
+        <h2 class="h2 audience__title" id="audience-title" data-reveal="up">For brands that already sell and want to grow deliberately.</h2>
+        <ul class="category-line" role="list" aria-label="Brand categories" data-reveal="up" data-delay="120">
+          <li>Clothing labels</li><li>Contemporary fashion</li><li>Accessories &amp; jewellery</li><li>Footwear</li><li>Lifestyle &amp; design</li>
+        </ul>
+        <p class="audience__note" data-reveal="up" data-delay="200">No minimum revenue, but at least one produced collection behind you. Physical products, stock, seasons or drops, and decisions that tie up cash.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · Founder challenges -->
+  <section class="section" id="challenges" aria-labelledby="challenges-title">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal="up">
+          <p class="label">Index</p>
+          <h2 class="h1" id="challenges-title">What keeps founders up at night.</h2>
+        </div>
+        <a class="text-link" href="#challenges">All insights <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><!-- TODO: /insights/ -->
+      </div>
+      <ul class="card-rail" role="list" data-rail data-reveal-group>
+        <li>
+          <a class="image-card" href="#services"><!-- TODO: article URL -->
+            <div class="media media--card" data-reveal="image"><!-- PLACEHOLDER photo --><picture><source type="image/webp" srcset="assets/images/challenge-collections-567.webp"><img src="assets/images/challenge-collections-567.jpg" alt="" width="567" height="756" loading="lazy" decoding="async"></picture></div>
+            <span class="label label--muted">01 — Collections</span>
+            <span class="image-card__title">Which collection actually made money last season?</span>
+          </a>
+        </li>
+        <li>
+          <a class="image-card" href="#services">
+            <div class="media media--card" data-reveal="image"><!-- PLACEHOLDER photo --><picture><source type="image/webp" srcset="assets/images/challenge-stock-567.webp"><img src="assets/images/challenge-stock-567.jpg" alt="" width="567" height="756" loading="lazy" decoding="async"></picture></div>
+            <span class="label label--muted">02 — Stock</span>
+            <span class="image-card__title">How much cash is tied up in your stock?</span>
+          </a>
+        </li>
+        <li>
+          <a class="image-card" href="#services">
+            <div class="media media--card" data-reveal="image"><!-- PLACEHOLDER photo --><picture><source type="image/webp" srcset="assets/images/challenge-growth-567.webp"><img src="assets/images/challenge-growth-567.jpg" alt="" width="567" height="756" loading="lazy" decoding="async"></picture></div>
+            <span class="label label--muted">03 — Growth</span>
+            <span class="image-card__title">At what revenue does growth become dangerous?</span>
+          </a>
+        </li>
+        <li>
+          <a class="image-card" href="#services">
+            <div class="media media--card" data-reveal="image"><!-- PLACEHOLDER photo --><picture><source type="image/webp" srcset="assets/images/challenge-pricing-567.webp"><img src="assets/images/challenge-pricing-567.jpg" alt="" width="567" height="756" loading="lazy" decoding="async"></picture></div>
+            <span class="label label--muted">04 — Pricing</span>
+            <span class="image-card__title">Which product pays your rent?</span>
+          </a>
+        </li>
+      </ul>
+      <p class="label label--muted rail-hint" aria-hidden="true">Swipe <span data-rail-count>1 / 4</span></p>
+    </div>
+  </section>
+
+  <!-- 06 · Strategic positioning -->
+  <section class="section section--sand" id="why" aria-labelledby="why-title">
+    <div class="container grid why">
+      <figure class="why__media">
+        <div class="media media--portrait" data-reveal="image-left"><!-- PLACEHOLDER photo --><picture><source type="image/webp" srcset="assets/images/why-604.webp"><img src="assets/images/why-604.jpg" alt="A hand feeling a stack of fabric swatches in linen, wool and denim" width="604" height="756" loading="lazy" decoding="async"></picture></div>
+      </figure>
+      <div class="why__text flow" data-reveal="up" data-delay="200">
+                <h2 class="h2" id="why-title">Are you growing? Or just getting bigger?</h2>
+        <p class="lead">Your accountant tells you how your business performs. We show you which products and collections drive that result, and what to do next.</p>
+        <p class="muted">You don’t need to replace your accountant. They keep doing your books and filings; we help you look further than the numbers you receive.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 · Services -->
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="container">
+      <div class="services-head" data-reveal="up">
+        <h2 class="h1" id="services-title">Finance, strategy and fashion at one table.</h2>
+        <p class="services-head__text">Four building blocks. Together they give you sight of cash, margin and the next decision. <a class="text-link" href="#pricing">See pricing <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      </div>
+      <div class="service-list" data-accordion data-accordion-until="768" data-reveal-group>
+        <article class="service" data-reveal="up">
+          <h3 class="service__title">
+            <button class="acc-trigger" type="button" aria-expanded="true" aria-controls="svc-1" id="svc-1-btn">
+              <span class="label">01</span><span class="service__name">Cashflow Board</span>
+              <svg class="icon acc-icon" aria-hidden="true"><use href="#i-plus"/></svg>
+            </button>
+          </h3>
+          <div class="acc-panel" id="svc-1">
+            <div class="acc-panel__inner">
+              <p>Your cash, collection by collection, 24 months ahead. With three scenarios and a safety buffer.</p>
+              <p class="label label--muted">Cash · Runway · Working capital · Included in The Monthly Board</p>
+            </div>
+          </div>
+        </article>
+        <article class="service" data-reveal="up">
+          <h3 class="service__title">
+            <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="svc-2" id="svc-2-btn">
+              <span class="label">02</span><span class="service__name">Margin per style</span>
+              <svg class="icon acc-icon" aria-hidden="true"><use href="#i-plus"/></svg>
+            </button>
+          </h3>
+          <div class="acc-panel" id="svc-2" data-collapsed>
+            <div class="acc-panel__inner">
+              <p>Which styles and channels make money, and which only make revenue. After sales, returns and wholesale terms.</p>
+              <p class="label label--muted">Product margin · Channels · Pricing</p>
+            </div>
+          </div>
+        </article>
+        <article class="service" data-reveal="up">
+          <h3 class="service__title">
+            <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="svc-3" id="svc-3-btn">
+              <span class="label">03</span><span class="service__name">Collection Feasibility</span>
+              <svg class="icon acc-icon" aria-hidden="true"><use href="#i-plus"/></svg>
+            </button>
+          </h3>
+          <div class="acc-panel" id="svc-3" data-collapsed>
+            <div class="acc-panel__inner">
+              <p>Can you afford the next collection? An answer before you sign the production order.</p>
+              <p class="label label--muted">Investment · Break-even · Lowest cash point</p>
+            </div>
+          </div>
+        </article>
+        <article class="service" data-reveal="up">
+          <h3 class="service__title">
+            <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="svc-4" id="svc-4-btn">
+              <span class="label">04</span><span class="service__name">Monthly board session</span>
+              <svg class="icon acc-icon" aria-hidden="true"><use href="#i-plus"/></svg>
+            </button>
+          </h3>
+          <div class="acc-panel" id="svc-4" data-collapsed>
+            <div class="acc-panel__inner">
+              <p>Every month at the table about the next decision, with the numbers at hand.</p>
+              <p class="label label--muted">Monthly close · Plan vs actual · Stock &amp; collections</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 · Methodology (dark) -->
+  <section class="section section--ink" id="approach" aria-labelledby="approach-title" data-theme="dark">
+    <div class="container">
+      <div class="grid split">
+        <div class="split__head split__head--wide">
+          <h2 class="h1" id="approach-title" data-reveal="lines"><span class="line"><span class="line__inner">Not just numbers.</span></span> <span class="line"><span class="line__inner">The bigger picture.</span></span></h2>
+        </div>
+        <p class="split__aside muted" data-reveal="up" data-delay="200">Four steps, every month again. The real work happens at the table; the spreadsheets are the tools.</p>
+      </div>
+      <ol class="steps" data-reveal-group data-stagger="120">
+        <li class="step" data-reveal="draw"><span class="step__num" aria-hidden="true">01</span><h3 class="h3">Understand</h3><p class="muted">Your brand, your goals, how you sell: retail, wholesale, online.</p></li>
+        <li class="step" data-reveal="draw"><span class="step__num" aria-hidden="true">02</span><h3 class="h3">Analyse</h3><p class="muted">Margin per collection and style. Cash tied up in stock.</p></li>
+        <li class="step" data-reveal="draw"><span class="step__num" aria-hidden="true">03</span><h3 class="h3">Plan</h3><p class="muted">Scenarios for next season, before you sign the production order.</p></li>
+        <li class="step" data-reveal="draw"><span class="step__num" aria-hidden="true">04</span><h3 class="h3">Grow</h3><p class="muted">Decide with confidence, and check every month whether it works.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 09 · Team (moved before the manifesto and pricing: people before prices) -->
+  <section class="section section--sand" id="team" aria-labelledby="team-title">
+    <div class="container grid team">
+      <div class="team__intro flow">
+        <h2 class="h1" id="team-title" data-reveal="lines"><span class="line"><span class="line__inner">No office.</span></span> <span class="line"><span class="line__inner">Two people.</span></span></h2>
+        <p data-reveal="up" data-delay="200">We’ve been listening to fashion founders for thirteen years. Now we sit at the table.</p>
+      </div>
+      <figure class="person">
+        <div class="media media--portrait" data-reveal="image" data-delay="120"><!-- PLACEHOLDER photo (from the café session) --><picture><source type="image/webp" srcset="assets/images/team-franck-600.webp 600w, assets/images/team-franck-1200.webp 1200w" sizes="(min-width: 1024px) 22vw, 45vw"><img src="assets/images/team-franck-600.jpg" srcset="assets/images/team-franck-600.jpg 600w, assets/images/team-franck-1200.jpg 1200w" sizes="(min-width: 1024px) 22vw, 45vw" alt="Portrait of Franck" width="600" height="750" loading="lazy" decoding="async"></picture></div>
+        <figcaption><strong class="person__name">Franck</strong><span class="person__role">Accountant (ITAA), process analyst. Walked three runways, including Amsterdam Fashion Week.</span></figcaption>
+      </figure>
+      <figure class="person">
+        <div class="media media--portrait" data-reveal="image" data-delay="240"><!-- PLACEHOLDER photo (from the café session) --><picture><source type="image/webp" srcset="assets/images/team-jelle-600.webp 600w, assets/images/team-jelle-850.webp 850w" sizes="(min-width: 1024px) 22vw, 45vw"><img src="assets/images/team-jelle-600.jpg" srcset="assets/images/team-jelle-600.jpg 600w, assets/images/team-jelle-850.jpg 850w" sizes="(min-width: 1024px) 22vw, 45vw" alt="Portrait of Jelle" width="600" height="750" loading="lazy" decoding="async"></picture></div>
+        <figcaption><strong class="person__name">Jelle</strong><span class="person__role">Finance expert and CFO. Cash, margin, forecasts.</span></figcaption>
+      </figure>
+      <!-- Testimonials: intentionally omitted until real quotes exist (after the first pilots). -->
+    </div>
+  </section>
+
+  <!-- 09 + 10 · Manifesto + facts -->
+  <section class="section" id="stance" aria-labelledby="stance-title">
+    <div class="container">
+      <h2 class="display manifesto__title" id="stance-title" data-reveal="lines"><span class="line"><span class="line__inner"><mark class="mark">Questions</mark></span></span> <span class="line"><span class="line__inner manifesto__serif">above reports.</span></span></h2>
+      <div class="grid manifesto__body" data-reveal="up">
+        <p class="lead manifesto__text">We don’t sell a dashboard or a thick report. We ask the questions that matter, run the numbers, and sit at the table when you decide.</p>
+        <div class="manifesto__cta"><a class="btn btn--primary" href="#book">Book a call</a></div>
+      </div>
+      <dl class="facts" data-reveal-group>
+        <div class="fact" data-reveal="draw"><dt class="fact__num">13</dt><dd><span class="label">Years</span><span class="fact__text">listening to fashion founders.</span></dd></div>
+        <div class="fact" data-reveal="draw"><dt class="fact__num">24</dt><dd><span class="label">Months</span><span class="fact__text">of cash ahead, collection by collection.</span></dd></div>
+        <div class="fact" data-reveal="draw"><dt class="fact__num">3</dt><dd><span class="label">Scenarios</span><span class="fact__text">lower sales, late payments, higher costs.</span></dd></div>
+        <div class="fact" data-reveal="draw"><dt class="fact__num">45</dt><dd><span class="label">Minutes</span><span class="fact__text">for a first conversation. Free.</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 11 · Pricing: an equal price list, no service highlighted (prices updated 18 Dec 2026, excl. VAT) -->
+  <section class="section" id="pricing" aria-labelledby="pricing-title">
+    <div class="container">
+      <div class="grid split">
+        <div class="split__head" data-reveal="up">
+          <h2 class="h2" id="pricing-title">Three ways to work together.</h2>
+        </div>
+      </div>
+      <ul class="pricelist" role="list" data-reveal-group>
+        <li class="pricelist__row" data-reveal="up">
+          <div class="pricelist__head">
+            <p class="label pricelist__type">One-off</p>
+            <h3 class="pricelist__name">Collection Feasibility</h3>
+          </div>
+          <div class="pricelist__body">
+            <p class="pricelist__desc">Can you afford the next collection? An answer before you sign the production order.</p>
+            <p class="pricelist__incl">Includes the cash flow for the collection, break-even, margin per collection and a conversation to go through the results.</p>
+          </div>
+          <div class="pricelist__side">
+            <p class="pricelist__price">€850</p>
+            <p class="pricelist__vat">excl. VAT</p>
+            <a class="text-link pricelist__cta" href="#book">Ask about this<span class="visually-hidden">: Collection Feasibility</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="pricelist__row" data-reveal="up">
+          <div class="pricelist__head">
+            <p class="label pricelist__type">One-off</p>
+            <h3 class="pricelist__name" lang="nl">Financieringsdossier</h3>
+          </div>
+          <div class="pricelist__body">
+            <p class="pricelist__desc">Need a bank loan to fund part of a project? We put together a strong file to present to your bank.</p>
+            <!-- TODO: what the file includes (to be supplied by NOT.A.BOARD) -->
+          </div>
+          <div class="pricelist__side">
+            <p class="pricelist__price">€1,250</p>
+            <p class="pricelist__vat">excl. VAT</p>
+            <a class="text-link pricelist__cta" href="#book">Ask about this<span class="visually-hidden">: the Financieringsdossier</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="pricelist__row" data-reveal="up">
+          <div class="pricelist__head">
+            <p class="label pricelist__type">Monthly</p>
+            <h3 class="pricelist__name">The Monthly Board</h3>
+          </div>
+          <div class="pricelist__body">
+            <p class="pricelist__desc">For founders who want someone at the table every month.</p>
+            <p class="pricelist__incl">Includes the full Cashflow Board, closing the month’s numbers, plan versus actual, and decisions on stock and collections.</p>
+          </div>
+          <div class="pricelist__side">
+            <p class="pricelist__price">€700<span class="pricelist__unit"> / month</span></p>
+            <p class="pricelist__vat">excl. VAT</p>
+            <a class="text-link pricelist__cta" href="#book">Ask about this<span class="visually-hidden">: The Monthly Board</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+      </ul>
+      <div class="pricelist__start" data-reveal="up">
+        <p>Not sure which one fits? <span class="pricelist__start-free">The first conversation is free.</span> 45 minutes, in Antwerp or online, with an honest answer on whether we can help.</p>
+        <a class="btn btn--primary" href="#book">Book a call</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12b · FAQ -->
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="container grid faq">
+      <div class="faq__head" data-reveal="up">
+        <h2 class="h2" id="faq-title">Good questions deserve clear answers.</h2>
+      </div>
+      <div class="faq__list" data-accordion data-reveal="up" data-delay="120">
+        <div class="faq-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="true" aria-controls="faq-3" id="faq-3-btn"><span>Do I have to replace my accountant?</span><svg class="icon acc-icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+          <div class="acc-panel" id="faq-3"><div class="acc-panel__inner"><p>No. Your accountant keeps doing your books and filings. We work alongside them and help you look further.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-4-btn"><span>What data do I need to provide?</span><svg class="icon acc-icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+          <div class="acc-panel" id="faq-4" data-collapsed><div class="acc-panel__inner"><p>Your collections with cost and retail prices, your sales and purchase planning, and a recent bank export. We tell you upfront exactly what we need.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-5-btn"><span>Does NOT.A.BOARD work with Shopify?</span><svg class="icon acc-icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+          <div class="acc-panel" id="faq-5" data-collapsed><div class="acc-panel__inner"><p>There is no direct integration today. You can provide sales data from Shopify as an export.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq-6" id="faq-6-btn"><span>Will I get personal guidance?</span><svg class="icon acc-icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+          <div class="acc-panel" id="faq-6" data-collapsed><div class="acc-panel__inner"><p>Yes. You work directly with Franck and Jelle.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq-7" id="faq-7-btn"><span>What does it cost?</span><svg class="icon acc-icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+          <div class="acc-panel" id="faq-7" data-collapsed><div class="acc-panel__inner"><p>The first conversation is free. Collection Feasibility is a one-off €850 and a Financieringsdossier for your bank is a one-off €1,250. The Monthly Board is €700 per month and includes the full Cashflow Board. All prices exclude VAT.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 · Final CTA + booking (dark) -->
+  <section class="section section--ink booking" id="book" aria-labelledby="book-title" data-theme="dark">
+    <div class="container grid booking__grid">
+      <div class="booking__text flow">
+        <h2 class="h1" id="book-title" data-reveal="lines"><span class="line"><span class="line__inner">Ready for better decisions?</span></span></h2>
+        <p class="lead" data-reveal="up" data-delay="200">45 minutes. No preparation. In Antwerp or online.</p>
+        <p class="muted">Or email us at [EMAIL].</p><!-- TODO: real address as mailto link -->
+      </div>
+      <div class="booking__embed" data-reveal="up" data-delay="200">
+        <div class="cal-embed" id="cal-embed" data-cal-link="accounti">
+          <div class="cal-embed__fallback">
+            <p class="label label--inverse">Calendar</p>
+            <p>The booking calendar loads here.</p>
+            <a class="btn btn--accent" href="https://cal.com/accounti" target="_blank" rel="noopener">Open the calendar on Cal.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 14 · Footer -->
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <div class="site-footer__cols">
+      <div class="site-footer__brand">
+        <span class="brand brand--inverse"><svg class="brand__mark" aria-hidden="true"><use href="#i-logo"/></svg><span class="brand__word">NOT.A.BOARD<sup>®</sup></span></span>
+        <p class="muted">The business partner for independent fashion brands. Better questions. Better decisions.</p>
+      </div>
+      <nav class="site-footer__col" aria-label="Footer">
+        <p class="label">Navigation</p>
+        <ul role="list"><li><a href="#services">Services</a></li><li><a href="#approach">Approach</a></li><li><a href="#team">About</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#challenges">Insights</a></li></ul>
+      </nav>
+      <div class="site-footer__col">
+        <p class="label">Social</p>
+        <ul role="list"><li>Instagram</li><li>LinkedIn</li></ul><!-- TODO: turn into links once the profile URLs are known -->
+      </div>
+      <div class="site-footer__col">
+        <p class="label">Contact</p>
+        <ul role="list"><li>Antwerp</li><li>[EMAIL]</li></ul>
+      </div>
+    </div>
+    <p class="site-footer__word" aria-hidden="true" data-reveal="rise" data-threshold="0.3"><span>NOT.A.BOARD</span></p>
+    <div class="site-footer__bar label"><span>© 2026 NOT.A.BOARD</span><span>Privacy</span><!-- TODO: link to the privacy page (required before launch) --></div>
+  </div>
+</footer>
+
+<!-- Mobile sticky CTA -->
+<div class="sticky-cta" data-sticky-cta aria-hidden="true">
+  <span class="label label--inverse">45 min · free</span>
+  <a class="btn btn--accent" href="#book" tabindex="-1">Book a call</a>
+</div>
+
+</body>
+</html>
