@@ -1,0 +1,142 @@
+/* ==========================================================================
+   NOT.A.BOARD — Design tokens v1.1 (Step 02 + 04, December 2026)
+   Breakpoints (Step 05): mobile < 768 · tablet 768–1023 · desktop ≥ 1024
+   Bron: Website v3/v4 (kleuren), Letterproef C (typografie), Stap 01-beslissingen.
+   Viewport-bereik voor vloeiende maten: 375px → 1440px.
+   ========================================================================== */
+
+/* Merk: beeldmerk Orbitaal 01 "Getijde" + woordmerk NOT.A.BOARD®. Kleurpalet: inkt, papier, zand, lime (+ grafiet als oppervlak). */
+
+/* Fonts — all SIL OFL, self-hosted in assets/fonts. Newsreader is instanced to
+   wght 400–500 with optical size fixed at 16 (text use), which cuts it from 132 kB to 38 kB.
+   No italic is loaded: house rule, no italic text on the site. */
+@font-face { font-family: "Schibsted Grotesk"; src: url("../assets/fonts/schibsted-grotesk-var.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("../assets/fonts/newsreader-var.woff2") format("woff2"); font-weight: 400 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Necto Mono"; src: url("../assets/fonts/necto-mono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+/* Metric-matched fallbacks: keep text the same size while the web fonts load (no reflow).
+   Values computed from the woff2 files (weighted average glyph width + vertical metrics). */
+@font-face { font-family: "Schibsted Fallback"; src: local("Arial"), local("Helvetica Neue"), local("Helvetica"); size-adjust: 98.2%; ascent-override: 99.5%; descent-override: 26.3%; line-gap-override: 0%; }
+@font-face { font-family: "Newsreader Fallback"; src: local("Times New Roman"), local("Georgia"); size-adjust: 99.2%; ascent-override: 74.1%; descent-override: 26.7%; line-gap-override: 0%; }
+@font-face { font-family: "Necto Fallback"; src: local("Courier New"), local("Courier"); size-adjust: 101.7%; ascent-override: 95.4%; descent-override: 26.6%; line-gap-override: 5.9%; }
+
+:root {
+  /* ---------- Kleur: basis ---------- */
+  --color-ink:        #141312; /* primair — tekst, donkere secties, primaire knop */
+  --color-paper:      #F5F2EE; /* primair — hoofdachtergrond (warm wit) */
+  --color-white:      #FFFFFF; /* enkel binnen formulieren en prijskaarten */
+  --color-sand:       #E9E1D5; /* secundair — warme sectie-achtergrond */
+  --color-graphite:   #3A3835; /* donker oppervlak binnen donkere secties */
+  --color-lime:       #D7E68A; /* accent — spaarzaam: CTA op donker, markering. Nooit als tekst op paper (1.1:1) */
+
+  /* ---------- Kleur: tekst ---------- */
+  --text-primary:          var(--color-ink);   /* 16.6:1 op paper */
+  --text-secondary:        #5C5954;            /* 6.3:1 op paper, 5.4:1 op sand */
+  --text-tertiary:         #8A867F;            /* 3.3:1 — alleen ≥24px of decoratief */
+  --text-inverse:          var(--color-paper); /* 16.6:1 op ink */
+  --text-inverse-secondary:#A8A49D;            /* 7.5:1 op ink */
+
+  /* ---------- Lijnen ---------- */
+  --line-strong:   1px solid var(--color-ink);
+  --line-subtle:   1px solid #D9D5CF;
+  --line-inverse:  1px solid rgba(245, 242, 238, 0.18);
+  --focus-ring:    2px solid var(--color-ink);   /* op donker: var(--color-lime) */
+  --focus-offset:  3px;
+
+  /* ---------- Radius ---------- */
+  --radius-0: 0;      /* standaard: beelden, secties, kaarten */
+  --radius-1: 2px;    /* knoppen, invoervelden */
+  --radius-pill: 999px; /* alleen de statuspunt in de CTA */
+
+  /* ---------- Typografie: families ---------- */
+  --font-display: "Schibsted Grotesk", "Schibsted Fallback", "Helvetica Neue", Arial, sans-serif;
+  --font-text:    "Newsreader", "Newsreader Fallback", Georgia, "Times New Roman", serif;
+  --font-mono:    "Necto Mono", "Necto Fallback", "Courier New", monospace;
+  --font-ui:      var(--font-display);
+
+  /* ---------- Typografie: maten (375 → 1440) ---------- */
+  --fs-display: clamp(2.5rem, 0.739rem + 7.512vw, 7.5rem);    /* 40 → 120 */
+  --fs-h1:      clamp(2.25rem, 1.282rem + 4.131vw, 5rem);     /* 36 → 80  */
+  --fs-h2:      clamp(1.75rem, 1.222rem + 2.254vw, 3.25rem);  /* 28 → 52  */
+  --fs-h3:      clamp(1.3125rem, 1.158rem + 0.657vw, 1.75rem);/* 21 → 28  */
+  --fs-lead:    clamp(1.1875rem, 1.077rem + 0.47vw, 1.5rem);  /* 19 → 24  */
+  --fs-body:    clamp(1.0625rem, 1.018rem + 0.188vw, 1.1875rem); /* 17 → 19 */
+  --fs-ui:      0.9375rem;                                    /* 15 */
+  --fs-small:   clamp(0.9375rem, 0.916rem + 0.094vw, 1rem);   /* 15 → 16 */
+  --fs-label:   clamp(0.75rem, 0.728rem + 0.094vw, 0.8125rem);/* 12 → 13 */
+  --fs-numeral: clamp(3.5rem, 1.915rem + 6.761vw, 8rem);      /* 56 → 128 */
+
+  /* ---------- Typografie: gewichten ---------- */
+  --fw-ui: 500; --fw-heading: 600; --fw-display: 800;
+  --fw-text: 400; --fw-text-strong: 500;
+
+  /* ---------- Typografie: regelhoogte ---------- */
+  --lh-display: 0.9; --lh-h1: 0.94; --lh-h2: 1.02; --lh-h3: 1.15;
+  --lh-lead: 1.4; --lh-body: 1.6; --lh-ui: 1.2; --lh-label: 1.4;
+
+  /* ---------- Typografie: letterafstand ---------- */
+  --ls-display: -0.045em; --ls-h1: -0.04em; --ls-h2: -0.03em; --ls-h3: -0.015em;
+  --ls-body: 0; --ls-ui: 0.005em; --ls-label: 0.06em;
+
+  /* ---------- Regellengte ---------- */
+  --measure-display: 14ch; --measure-h2: 20ch; --measure-lead: 38ch; --measure-body: 64ch; --measure-caption: 48ch;
+
+  /* ---------- Ruimte (basis 4px) ---------- */
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.5rem;   /* 24 */
+  --space-6: 2rem;     /* 32 */
+  --space-7: 3rem;     /* 48 */
+  --space-8: 4rem;     /* 64 */
+  --space-9: 6rem;     /* 96 */
+  --space-10: 8rem;    /* 128 */
+  --space-section: clamp(5rem, 3.239rem + 7.512vw, 10rem);  /* 80 → 160 */
+  --space-block:   clamp(2.5rem, 1.82rem + 2.9vw, 4.5rem);  /* 40 → 72 */
+
+  /* ---------- Raster ---------- */
+  --page-max: 90rem;                                        /* 1440 */
+  --page-margin: clamp(1.25rem, 0.282rem + 4.131vw, 4rem);  /* 20 → 64 */
+  --grid-gutter: clamp(1rem, 0.824rem + 0.751vw, 1.5rem);   /* 16 → 24 */
+  --grid-columns: 4;                                        /* ≥640: 8 · ≥1024: 12 */
+
+  /* ---------- Beeldverhoudingen ---------- */
+  --ratio-hero: 16 / 9;      /* mobiel: 4 / 5 */
+  --ratio-portrait: 4 / 5;
+  --ratio-card: 3 / 4;
+  --ratio-landscape: 3 / 2;
+  --ratio-square: 1 / 1;
+  --ratio-cinema: 21 / 9;    /* sfeerband tussen hoofdstukken */
+
+  /* ---------- Beweging (Stap 04) ---------- */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.1, 1);     /* tekst, kaarten, lijnen, hover */
+  --ease-clip: cubic-bezier(0.77, 0, 0.175, 1);   /* beeldonthulling (clip-path) */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);  /* accordeon, menu, nav */
+  --dur-fast: 180ms;    /* hover, focus */
+  --dur-base: 320ms;    /* accordeon, menu, nav, crossfade */
+  --dur-reveal: 700ms;  /* tekst en kaarten */
+  --dur-image: 1100ms;  /* beeldonthulling */
+  --dur-scale: 1400ms;  /* beeld 1.06 → 1 */
+  --reveal-distance: 24px;
+  --image-scale-from: 1.06;
+  --stagger: 80ms;       /* kaarten, lijstitems */
+  --stagger-line: 120ms; /* regels van een kop */
+  --stagger-max: 400ms;  /* maximale totale vertraging in een groep */
+
+  /* ---------- Laag ---------- */
+  --z-nav: 50; --z-menu: 60;
+  --nav-height: 4.5rem; /* 72 */
+}
+
+@media (min-width: 48rem)  { :root { --grid-columns: 8; } }  /* tablet ≥ 768 */
+@media (min-width: 64rem)  { :root { --grid-columns: 12; } } /* desktop ≥ 1024 */
+
+/* Mobiel: korter en kleiner */
+@media (max-width: 47.99rem) { /* mobile < 768 */
+  :root { --dur-fast: 150ms; --dur-base: 280ms; --dur-reveal: 560ms; --dur-image: 880ms; --reveal-distance: 16px; --image-scale-from: 1.03; --stagger: 60ms; --stagger-line: 100ms; --stagger-max: 300ms; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-reveal: 0ms; --dur-image: 0ms; --dur-scale: 0ms; --reveal-distance: 0px; --image-scale-from: 1; --stagger: 0ms; --stagger-line: 0ms; --stagger-max: 0ms; }
+}
