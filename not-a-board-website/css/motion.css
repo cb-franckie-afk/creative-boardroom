@@ -1,0 +1,124 @@
+/* ==========================================================================
+   Motion (Step 04 spec) — "turning the page"
+   Everything here only applies under html.motion-ok, which js/motion.js sets
+   when JavaScript runs, IntersectionObserver exists and the visitor has not
+   asked for reduced motion. Without it, every element is simply visible.
+   Only transform, opacity and clip-path are animated (no layout shift).
+   ========================================================================== */
+
+/* ---------- Shared timing per element ---------- */
+.motion-ok [data-reveal] { --delay: 0ms; }
+
+/* ---------- up: fade + rise ---------- */
+.motion-ok [data-reveal="up"] {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-distance), 0);
+  transition: opacity var(--dur-reveal) var(--ease-out) var(--delay),
+              transform var(--dur-reveal) var(--ease-out) var(--delay);
+}
+.motion-ok [data-reveal="up"].is-visible { opacity: 1; transform: none; }
+
+/* ---------- lines: each .line rises out of a mask ---------- */
+[data-reveal="lines"] .line { display: block; }
+.motion-ok [data-reveal="lines"] .line {
+  overflow: clip;
+  /* room for glyph overshoot inside the mask, without changing the layout */
+  padding-block: 0.06em; margin-block: -0.06em;
+}
+.motion-ok [data-reveal="lines"] .line__inner {
+  display: block;
+  transform: translate3d(0, 105%, 0);
+  transition: transform var(--dur-reveal) var(--ease-out) var(--delay);
+}
+.motion-ok [data-reveal="lines"] .line:nth-child(2) .line__inner { transition-delay: calc(var(--delay) + var(--stagger-line)); }
+.motion-ok [data-reveal="lines"] .line:nth-child(3) .line__inner { transition-delay: calc(var(--delay) + var(--stagger-line) * 2); }
+.motion-ok [data-reveal="lines"].is-visible .line__inner { transform: none; }
+
+/* Lime marker sweeps in after its heading (manifesto) */
+.motion-ok [data-reveal="lines"] .mark {
+  background-size: 0% 0.62em;
+  transition: background-size 900ms var(--ease-out) calc(var(--delay) + var(--dur-reveal) * 0.5);
+}
+.motion-ok [data-reveal="lines"].is-visible .mark { background-size: 100% 0.62em; }
+
+/* ---------- image: cinematic clip reveal (+ subtle scale on desktop) ---------- */
+.motion-ok [data-reveal^="image"] {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path var(--dur-image) var(--ease-clip) var(--delay);
+}
+.motion-ok [data-reveal^="image"].is-visible { clip-path: inset(0 0 0 0); }
+.motion-ok [data-reveal^="image"] > img,
+.motion-ok [data-reveal^="image"] > picture {
+  transform: scale(var(--image-scale-from));
+  transition: transform var(--dur-scale) var(--ease-out) var(--delay);
+}
+.motion-ok [data-reveal^="image"].is-visible > img,
+.motion-ok [data-reveal^="image"].is-visible > picture { transform: none; }
+/* the "why us" image sits left of its text on wider screens, so it opens from the left there */
+@media (min-width: 48rem) {
+  .motion-ok [data-reveal="image-left"] { clip-path: inset(0 100% 0 0); }
+}
+
+/* ---------- draw: top rule draws left → right, content rises after it ---------- */
+.motion-ok [data-reveal="draw"] { position: relative; border-top-color: transparent; }
+.motion-ok [data-reveal="draw"]::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px;
+  background: currentColor; opacity: 1;
+  transform: scaleX(0); transform-origin: 0 50%;
+  transition: transform var(--dur-reveal) var(--ease-out) var(--delay);
+}
+.motion-ok .section--ink [data-reveal="draw"]::before { background: rgba(245, 242, 238, 0.18); }
+.motion-ok [data-reveal="draw"] > * {
+  opacity: 0;
+  transform: translate3d(0, calc(var(--reveal-distance) * 0.66), 0);
+  transition: opacity var(--dur-reveal) var(--ease-out) calc(var(--delay) + 80ms),
+              transform var(--dur-reveal) var(--ease-out) calc(var(--delay) + 80ms);
+}
+.motion-ok [data-reveal="draw"].is-visible::before { transform: none; }
+.motion-ok [data-reveal="draw"].is-visible > * { opacity: 1; transform: none; }
+/* text colour of the rule: ink on light, keep category/service/fact rules ink */
+.motion-ok .category-list [data-reveal="draw"]::before,
+.motion-ok .service-list [data-reveal="draw"]::before,
+.motion-ok .facts [data-reveal="draw"]::before { background: var(--color-ink); }
+
+/* ---------- rise: big footer wordmark from a mask ---------- */
+.motion-ok [data-reveal="rise"] { overflow: clip; }
+.motion-ok [data-reveal="rise"] > span {
+  display: block;
+  opacity: 0;
+  transform: translate3d(0, 30%, 0);
+  transition: opacity var(--dur-image) var(--ease-out) var(--delay),
+              transform var(--dur-image) var(--ease-out) var(--delay);
+}
+.motion-ok [data-reveal="rise"].is-visible > span { opacity: 1; transform: none; }
+
+/* ---------- Micro-interactions (pointer devices only) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  /* editorial image cards: slow zoom on the photo, underline grows on the question */
+  .image-card .media > img,
+  .image-card .media > picture { transition: transform 600ms var(--ease-out); }
+  .image-card:hover .media > img,
+  .image-card:hover .media > picture { transform: scale(1.03); }
+
+  /* services: rule thickens, title nudges */
+  .service { position: relative; }
+  .service::after {
+    content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px;
+    background: var(--color-ink); transform: scaleY(0); transform-origin: 0 0;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .service-list.is-static .service:hover::after { transform: scaleY(1); }
+
+  /* buttons with an arrow */
+  .btn .icon { transition: transform var(--dur-fast) var(--ease-out); }
+  .btn:hover .icon { transform: translateX(4px); }
+}
+
+/* Accordion answers fade in slightly after they open */
+.acc-panel__inner { transition: opacity var(--dur-base) var(--ease-out) 80ms; }
+.js .acc-panel[data-collapsed] .acc-panel__inner { opacity: 0; transition: opacity 120ms var(--ease-out), visibility 0s var(--dur-base); }
+
+/* ---------- Reduced motion: belt and braces ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
+}
